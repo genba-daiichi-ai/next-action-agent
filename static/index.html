@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NEXT ACTION AGENT｜現場第一AI</title>
+  <meta name="description" content="働く人の小さな違和感を、最初に試す一歩へ。">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">N</div>
+    <div><strong>NEXT ACTION AGENT</strong><span>現場第一AI</span></div>
+    <div class="agent-state"><i></i> Agent ready</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">働く人の小さな違和感を、改善のきっかけに。</p>
+      <h1>迷っていることを、<br><em>最初の一歩</em>に変える。</h1>
+      <p>困りごとを整理し、必要なことだけ質問します。AIが小さな改善を選び、改善カードとして記録します。最終判断はあなたが持ちます。</p>
+    </section>
+
+    <section class="workspace">
+      <div class="steps" aria-label="進行状況">
+        <div class="step active" data-step="1"><b>1</b><span>困りごと</span></div>
+        <div class="line"></div>
+        <div class="step" data-step="2"><b>2</b><span>確認</span></div>
+        <div class="line"></div>
+        <div class="step" data-step="3"><b>3</b><span>最初の一歩</span></div>
+      </div>
+
+      <div id="inputPanel" class="panel">
+        <div class="panel-head"><span>01</span><div><h2>今、何に困っていますか？</h2><p>うまく整理できていなくても大丈夫です。</p></div></div>
+        <textarea id="problem" maxlength="2000" placeholder="例：作業手順が人によって違い、引き継ぎのたびに確認が増えて困っています。"></textarea>
+        <div class="input-footer"><small><span id="count">0</span> / 2000</small><button id="analyzeBtn" class="primary">AIと整理を始める <span>→</span></button></div>
+      </div>
+
+      <div id="questionPanel" class="panel hidden">
+        <div class="panel-head"><span>02</span><div><h2>必要なことだけ確認します</h2><p id="summaryText"></p></div></div>
+        <form id="questionForm"></form>
+        <button id="answerBtn" class="primary full">回答して最初の一歩を選ぶ <span>→</span></button>
+      </div>
+
+      <div id="loadingPanel" class="panel loading hidden">
+        <div class="spinner"></div><h2 id="loadingTitle">現場の状況を整理しています</h2><p>少しだけお待ちください。</p>
+      </div>
+
+      <div id="cardPanel" class="hidden"></div>
+
+      <div id="emptyHistory" class="history-empty hidden"></div>
+      <section id="history" class="history hidden">
+        <div class="section-title"><div><span>IMPROVEMENT LOG</span><h2>保存した改善カード</h2></div><button id="newBtn" class="secondary">＋ 新しい困りごと</button></div>
+        <div id="historyList"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
+
